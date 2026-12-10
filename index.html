@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Supabase library (our online database) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <h1>Donation Manager</h1>
+    <div class="links">
+      <button onclick="showPage('dashboard')">Dashboard</button>
+      <button onclick="showPage('donors')">Donors</button>
+      <button onclick="showPage('campaigns')">Campaigns</button>
+      <button onclick="showPage('donations')">Donations</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- 1. DASHBOARD -->
+    <section id="dashboard" class="page active">
+      <h2>Dashboard</h2>
+      <div class="cards">
+        <div class="card"><p>Total Donated</p><h3 id="totalAmount">0</h3></div>
+        <div class="card"><p>Donors</p><h3 id="totalDonors">0</h3></div>
+        <div class="card"><p>Campaigns</p><h3 id="totalCampaigns">0</h3></div>
+        <div class="card"><p>Donations</p><h3 id="totalDonations">0</h3></div>
+      </div>
+      <h3>Campaign Progress</h3>
+      <div id="progressList"></div>
+    </section>
+
+    <!-- 2. DONORS -->
+    <section id="donors" class="page">
+      <h2>Donors</h2>
+      <form onsubmit="addDonor(event)">
+        <input id="donorName" placeholder="Name">
+        <input id="donorEmail" placeholder="Email">
+        <input id="donorPhone" placeholder="Phone (10 digits)">
+        <button type="submit">Add Donor</button>
+      </form>
+      <input id="donorSearch" class="search" placeholder="Search donor by name..." oninput="renderDonors()">
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead>
+        <tbody id="donorTable"></tbody>
+      </table>
+    </section>
+
+    <!-- 3. CAMPAIGNS -->
+    <section id="campaigns" class="page">
+      <h2>Campaigns</h2>
+      <form onsubmit="addCampaign(event)">
+        <input id="campaignName" placeholder="Campaign name">
+        <input id="campaignGoal" type="number" placeholder="Goal amount">
+        <button type="submit">Add Campaign</button>
+      </form>
+      <table>
+        <thead><tr><th>Name</th><th>Goal</th><th>Raised</th><th>Actions</th></tr></thead>
+        <tbody id="campaignTable"></tbody>
+      </table>
+    </section>
+
+    <!-- 4. DONATIONS + HISTORY -->
+    <section id="donations" class="page">
+      <h2>Donations</h2>
+      <form onsubmit="addDonation(event)">
+        <select id="donationDonor"></select>
+        <select id="donationCampaign"></select>
+        <input id="donationAmount" type="number" placeholder="Amount">
+        <input id="donationDate" type="date">
+        <button type="submit">Save Donation</button>
+      </form>
+
+      <h3>Donation History</h3>
+      <select id="filterCampaign" class="search" onchange="renderDonations()"></select>
+      <table>
+        <thead><tr><th>Date</th><th>Donor</th><th>Campaign</th><th>Amount</th><th>Action</th></tr></thead>
+        <tbody id="donationTable"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

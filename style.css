@@ -1,0 +1,62 @@
+/* ---------- Basic setup ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background: #f2f7f5; color: #222; }
+
+/* ---------- Navigation bar ---------- */
+nav {
+  background: #1b7f5c;
+  color: white;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+nav .links button {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+  padding: 8px 14px;
+  margin-left: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+nav .links button:hover { background: white; color: #1b7f5c; }
+
+/* ---------- Pages ---------- */
+main { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+.page { display: none; }
+.page.active { display: block; }
+h2 { margin-bottom: 15px; color: #1b7f5c; }
+h3 { margin: 20px 0 10px; }
+
+/* ---------- Dashboard cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+.card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; }
+.card h3 { font-size: 28px; color: #1b7f5c; margin: 8px 0 0; }
+
+/* ---------- Progress bars ---------- */
+.progress-box { background: white; padding: 12px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.bar { background: #ddd; height: 14px; border-radius: 7px; overflow: hidden; margin-top: 6px; }
+.bar div { background: #1b7f5c; height: 100%; }
+
+/* ---------- Forms ---------- */
+form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+input, select { padding: 10px; border: 1px solid #bbb; border-radius: 6px; flex: 1; min-width: 150px; }
+button { padding: 10px 16px; background: #1b7f5c; color: white; border: none; border-radius: 6px; cursor: pointer; }
+button:hover { background: #14694b; }
+.search { width: 100%; margin-bottom: 10px; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #1b7f5c; color: white; }
+td button { padding: 5px 10px; margin-right: 4px; font-size: 13px; }
+td .del { background: #c0392b; }
+
+/* ---------- Phone friendly ---------- */
+@media (max-width: 600px) {
+  table { font-size: 13px; }
+  th, td { padding: 6px; }
+}
